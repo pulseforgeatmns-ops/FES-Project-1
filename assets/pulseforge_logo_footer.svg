@@ -1,0 +1,63 @@
+<svg viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg" width="180" height="60">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e1a"/>
+      <stop offset="100%" style="stop-color:#0d1526"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00e5ff"/>
+      <stop offset="60%" style="stop-color:#00b8d9"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="textGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="180" height="60" fill="url(#bgGrad)" rx="8"/>
+
+  <!-- Icon: hexagon outline -->
+  <polygon points="30,10 42,17 42,31 30,38 18,31 18,17"
+    fill="none" stroke="url(#pulseGrad)" stroke-width="1.2" opacity="0.6" filter="url(#glow)"/>
+
+  <!-- Pulse waveform through icon -->
+  <polyline
+    points="10,42 18,42 21,35 24,50 27,32 30,46 33,35 36,50 39,32 42,46 45,35 48,42 56,42"
+    fill="none" stroke="url(#pulseGrad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- Center dot -->
+  <circle cx="30" cy="22" r="2.5" fill="#00e5ff" opacity="0.9" filter="url(#glow)"/>
+
+  <!-- Divider line -->
+  <line x1="64" y1="12" x2="64" y2="48" stroke="#00e5ff" stroke-width="0.8" opacity="0.25"/>
+
+  <!-- Wordmark -->
+  <text x="73" y="29"
+    font-family="'Courier New', monospace"
+    font-size="15"
+    font-weight="700"
+    letter-spacing="1.5"
+    fill="url(#pulseGrad)"
+    filter="url(#textGlow)">PULSEFORGE</text>
+
+  <!-- Subtitle -->
+  <text x="74" y="43"
+    font-family="'Courier New', monospace"
+    font-size="6.5"
+    font-weight="400"
+    letter-spacing="4"
+    fill="#8ab4d4"
+    opacity="0.75">AUTOMATIONS</text>
+</svg>
